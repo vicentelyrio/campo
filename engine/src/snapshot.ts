@@ -7,26 +7,36 @@ import type { FrameSnapshot, RenderEntity } from './contracts.js'
 
 const renderableQuery = defineQuery([Position, Renderable])
 
-export function buildSnapshot(world: World, terrain: Terrain): FrameSnapshot {
-  const grid = Array.from({ length: terrain.height }, (_, y) =>
-    Array.from({ length: terrain.width }, (_, x) => {
-      const tile = terrain.get(x, y)
+export function buildSnapshot(
+  world: World,
+  terrain: Terrain,
+  viewport: { cols: number; rows: number },
+  playerX: number,
+  playerY: number,
+): FrameSnapshot {
+  const camX = playerX - Math.floor(viewport.cols / 2)
+  const camY = playerY - Math.floor(viewport.rows / 2)
+
+  const grid = Array.from({ length: viewport.rows }, (_, vy) =>
+    Array.from({ length: viewport.cols }, (_, vx) => {
+      const tile = terrain.get(vx + camX, vy + camY)
       return tile ? terrain.toCell(tile) : { glyph: ' ' }
     }),
   )
 
   const entityIds = renderableQuery(world)
-  const entities: RenderEntity[] = entityIds.map((id) => {
-    const glyphCode = Renderable.glyphCode[id] as number
-    const def = glyphFor(glyphCode)
-    return {
-      id,
-      x: Position.x[id] ?? 0,
-      y: Position.y[id] ?? 0,
-      glyph: def.glyph,
-      fg: def.fg,
+  const entities: RenderEntity[] = []
+  for (const id of entityIds) {
+    const wx = Position.x[id] ?? 0
+    const wy = Position.y[id] ?? 0
+    const vx = wx - camX
+    const vy = wy - camY
+    if (vx >= 0 && vx < viewport.cols && vy >= 0 && vy < viewport.rows) {
+      const glyphCode = Renderable.glyphCode[id] as number
+      const def = glyphFor(glyphCode)
+      entities.push({ id, x: vx, y: vy, glyph: def.glyph, fg: def.fg })
     }
-  })
+  }
 
   return { grid, entities }
 }

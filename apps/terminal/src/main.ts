@@ -4,14 +4,24 @@ import { TerminalInputSource } from '@campo/terminal-input'
 import { createNodeLoopDriver } from './loop-driver.js'
 import { getTerminalSize } from './terminal-size.js'
 
-const { cols, rows } = getTerminalSize()
-const { world, terrain, playerId } = createDemoWorld(cols, rows - 1)
+const { world, terrain, playerId } = createDemoWorld()
 const renderer = new TerminalRenderer()
 const input = new TerminalInputSource()
 const driver = createNodeLoopDriver()
 
+function getViewport() {
+  const { cols, rows } = getTerminalSize()
+  return { cols, rows: rows - 1 }
+}
+
+let viewport = getViewport()
+
 renderer.init()
 input.init()
+
+process.stdout.on('resize', () => {
+  viewport = getViewport()
+})
 
 const loop = createGameLoop(driver, (deltaMs) => {
   const intents = input.poll()
@@ -24,7 +34,7 @@ const loop = createGameLoop(driver, (deltaMs) => {
     if (intent.type === 'move') {
       const nx = Position.x[playerId]! + intent.dx
       const ny = Position.y[playerId]! + intent.dy
-      if (terrain.get(nx, ny)) {
+      if (terrain.isWalkable(nx, ny)) {
         Position.x[playerId] = nx
         Position.y[playerId] = ny
       }
@@ -34,7 +44,7 @@ const loop = createGameLoop(driver, (deltaMs) => {
     }
   }
 
-  renderer.draw(buildSnapshot(world, terrain))
+  renderer.draw(buildSnapshot(world, terrain, viewport, Position.x[playerId]!, Position.y[playerId]!))
 })
 
 function shutdown(): void {

@@ -10,14 +10,21 @@ const CELL_HEIGHT = 20
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
 if (!canvas) throw new Error('browser-app: #game canvas not found')
 
-const { width: pxW, height: pxH } = fitCanvasToContainer(canvas)
-const cols = Math.floor(pxW / CELL_WIDTH)
-const rows = Math.floor(pxH / CELL_HEIGHT)
-const { world, terrain, playerId } = createDemoWorld(cols, rows)
+const { world, terrain, playerId } = createDemoWorld()
 
 const renderer = new CanvasRenderer(canvas)
 const input = new KeyboardInputSource()
 const driver = createBrowserLoopDriver()
+
+function getViewport() {
+  const { width, height } = fitCanvasToContainer(canvas!)
+  return {
+    cols: Math.floor(width / CELL_WIDTH),
+    rows: Math.floor(height / CELL_HEIGHT),
+  }
+}
+
+let viewport = getViewport()
 
 renderer.init()
 input.init()
@@ -35,7 +42,7 @@ const loop = createGameLoop(driver, () => {
     if (intent.type === 'move') {
       const nx = Position.x[playerId]! + intent.dx
       const ny = Position.y[playerId]! + intent.dy
-      if (terrain.get(nx, ny)) {
+      if (terrain.isWalkable(nx, ny)) {
         Position.x[playerId] = nx
         Position.y[playerId] = ny
       }
@@ -45,10 +52,14 @@ const loop = createGameLoop(driver, () => {
     }
   }
 
-  renderer.draw(buildSnapshot(world, terrain))
+  renderer.draw(buildSnapshot(world, terrain, viewport, Position.x[playerId]!, Position.y[playerId]!))
 })
 
-const stopResizeObserver = onContainerResize(canvas, () => {
+const stopResizeObserver = onContainerResize(canvas, ({ width, height }) => {
+  viewport = {
+    cols: Math.floor(width / CELL_WIDTH),
+    rows: Math.floor(height / CELL_HEIGHT),
+  }
   renderer.init()
 })
 

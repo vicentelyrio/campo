@@ -10,7 +10,10 @@ export interface DemoWorld {
   playerId: number
 }
 
-export function createDemoWorld(width = 20, height = 10): DemoWorld {
+export const WORLD_WIDTH = 100
+export const WORLD_HEIGHT = 100
+
+export function createDemoWorld(width = WORLD_WIDTH, height = WORLD_HEIGHT): DemoWorld {
   const world = createGameWorld()
   const terrain = new Terrain(width, height)
 
