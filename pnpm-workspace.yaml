@@ -5,6 +5,8 @@ packages:
   - 'packages/*'
   - 'renderers/*'
 catalogs:
+  biome:
+    "@biomejs/biome": 2.5.0
   rolldown:
     rolldown: 1.1.2
   rolldown-dts:

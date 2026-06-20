@@ -1,16 +1,16 @@
-import type { Intent, InputSource } from '@campo/engine'
+import type { InputSource, Intent } from "@campo/engine"
 
 const KEY_MAP: Record<string, Intent> = {
-  '\u001b[A': 'MoveUp',
-  '\u001b[B': 'MoveDown',
-  '\u001b[C': 'MoveRight',
-  '\u001b[D': 'MoveLeft',
-  w: 'MoveUp',
-  s: 'MoveDown',
-  a: 'MoveLeft',
-  d: 'MoveRight',
-  e: 'Interact',
-  t: 'Till',
+  "\u001b[A": "MoveUp",
+  "\u001b[B": "MoveDown",
+  "\u001b[C": "MoveRight",
+  "\u001b[D": "MoveLeft",
+  w: "MoveUp",
+  s: "MoveDown",
+  a: "MoveLeft",
+  d: "MoveRight",
+  e: "Interact",
+  t: "Till",
 }
 
 export class TerminalInputSource implements InputSource {
@@ -19,8 +19,8 @@ export class TerminalInputSource implements InputSource {
   constructor(private readonly stdin: NodeJS.ReadStream = process.stdin) {
     this.stdin.setRawMode?.(true)
     this.stdin.resume()
-    this.stdin.setEncoding('utf8')
-    this.stdin.on('data', this.handleData)
+    this.stdin.setEncoding("utf8")
+    this.stdin.on("data", this.handleData)
   }
 
   private handleData = (chunk: string): void => {
@@ -35,7 +35,7 @@ export class TerminalInputSource implements InputSource {
   }
 
   destroy(): void {
-    this.stdin.off('data', this.handleData)
+    this.stdin.off("data", this.handleData)
     this.stdin.setRawMode?.(false)
   }
 }

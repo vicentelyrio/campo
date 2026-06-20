@@ -1,12 +1,12 @@
-import { defineConfig } from 'rolldown'
-import { dts } from 'rolldown-plugin-dts'
+import { defineConfig } from "rolldown"
+import { dts } from "rolldown-plugin-dts"
 
 export default defineConfig({
-  input: 'src/index.ts',
-  platform: 'node',
+  input: "src/index.ts",
+  platform: "node",
   output: {
-    dir: 'dist',
-    format: 'esm',
+    dir: "dist",
+    format: "esm",
   },
   plugins: [dts()],
 })

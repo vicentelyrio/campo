@@ -1,23 +1,23 @@
-import type { Intent, InputSource } from '@campo/engine'
+import type { InputSource, Intent } from "@campo/engine"
 
 const KEY_MAP: Record<string, Intent> = {
-  ArrowUp: 'MoveUp',
-  ArrowDown: 'MoveDown',
-  ArrowLeft: 'MoveLeft',
-  ArrowRight: 'MoveRight',
-  w: 'MoveUp',
-  s: 'MoveDown',
-  a: 'MoveLeft',
-  d: 'MoveRight',
-  e: 'Interact',
-  t: 'Till',
+  ArrowUp: "MoveUp",
+  ArrowDown: "MoveDown",
+  ArrowLeft: "MoveLeft",
+  ArrowRight: "MoveRight",
+  w: "MoveUp",
+  s: "MoveDown",
+  a: "MoveLeft",
+  d: "MoveRight",
+  e: "Interact",
+  t: "Till",
 }
 
 export class KeyboardInputSource implements InputSource {
   private pending: Intent[] = []
 
   constructor(private readonly target: Window = window) {
-    this.target.addEventListener('keydown', this.handleKeyDown)
+    this.target.addEventListener("keydown", this.handleKeyDown)
   }
 
   private handleKeyDown = (event: KeyboardEvent): void => {
@@ -32,6 +32,6 @@ export class KeyboardInputSource implements InputSource {
   }
 
   destroy(): void {
-    this.target.removeEventListener('keydown', this.handleKeyDown)
+    this.target.removeEventListener("keydown", this.handleKeyDown)
   }
 }

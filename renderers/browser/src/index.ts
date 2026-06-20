@@ -1,4 +1,4 @@
-import type { Cell, RenderEntity, Renderer } from '@campo/engine'
+import type { Cell, RenderEntity, Renderer } from "@campo/engine"
 
 export class CanvasRenderer implements Renderer {
   // Implementation comes next — Canvas 2D context, monospace glyph drawing.

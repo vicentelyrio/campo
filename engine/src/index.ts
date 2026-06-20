@@ -1,4 +1,4 @@
-export const VERSION = '0.0.0'
+export const VERSION = "0.0.0"
 
 // ECS world, components, and systems will be exported from here.
 // Intentionally platform-agnostic: no DOM globals, no Node built-ins.
@@ -32,12 +32,12 @@ export interface Renderer {
  * input systems, which never see a platform-specific event type.
  */
 export type Intent =
-  | 'MoveUp'
-  | 'MoveDown'
-  | 'MoveLeft'
-  | 'MoveRight'
-  | 'Interact'
-  | 'Till'
+  | "MoveUp"
+  | "MoveDown"
+  | "MoveLeft"
+  | "MoveRight"
+  | "Interact"
+  | "Till"
 
 export interface InputSource {
   poll(): Intent[]
