@@ -6,9 +6,6 @@
     "lib": ["ES2022"],
     "declaration": true,
     "declarationMap": true,
-    "composite": true,
-    "rootDir": "src",
-    "outDir": "dist"
-  },
-  "include": ["src"]
+    "composite": true
+  }
 }

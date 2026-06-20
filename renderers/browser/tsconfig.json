@@ -1,3 +1,8 @@
 {
-  "extends": "@campo/tsconfig/browser.json"
+  "extends": "@campo/tsconfig/browser.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
 }

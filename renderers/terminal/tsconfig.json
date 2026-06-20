@@ -1,3 +1,8 @@
 {
-  "extends": "@campo/tsconfig/node.json"
+  "extends": "@campo/tsconfig/node.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
 }

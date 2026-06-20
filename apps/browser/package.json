@@ -5,8 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "rolldown -c rolldown.config.ts",
-    "dev": "rolldown -c rolldown.config.ts --watch",
+    "build": "vite build",
+    "dev": "vite",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@campo/tsconfig": "workspace:*",
-    "rolldown": "catalog:rolldown",
-    "typescript": "catalog:typescript"
+    "typescript": "catalog:typescript",
+    "rolldown-vite": "catalog:vite"
   }
 }
