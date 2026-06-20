@@ -8,7 +8,9 @@ const KEY_INTENTS: Record<string, Intent> = {
   d: { type: 'move', dx: 1, dy: 0 },
   t: { type: 'till' },
   p: { type: 'plant' },
+  c: { type: 'chop' },
   h: { type: 'harvest' },
+  b: { type: 'build' },
 }
 
 // Arrow keys arrive as multi-byte ANSI escape sequences, not single chars

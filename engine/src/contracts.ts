@@ -27,7 +27,9 @@ export type Intent =
   | { type: 'move'; dx: number; dy: number }
   | { type: 'till' }
   | { type: 'plant' }
+  | { type: 'chop' }
   | { type: 'harvest' }
+  | { type: 'build' }
   | { type: 'quit' }
 
 export interface InputSource {

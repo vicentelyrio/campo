@@ -24,5 +24,11 @@ export function glyphFor(code: number): GlyphDef {
 // for the lifetime of the process as long as registration order doesn't change.
 export const GlyphCode = {
   Player: registerGlyph('player', { glyph: '@', fg: '#ffffff' }),
-  Crop: registerGlyph('crop', { glyph: 'î', fg: '#4ade80' }),
+  CropSeedling: registerGlyph('crop-seedling', { glyph: ',', fg: '#bbf7d0' }),
+  CropGrowing: registerGlyph('crop-growing', { glyph: 'i', fg: '#4ade80' }),
+  CropMature: registerGlyph('crop-mature', { glyph: 'î', fg: '#16a34a' }),
+  Tree: registerGlyph('tree', { glyph: '♣', fg: '#52b788' }),
+  Wood: registerGlyph('wood', { glyph: '≡', fg: '#a16207' }),
+  ConstructionSite: registerGlyph('construction-site', { glyph: '▒', fg: '#6b7280' }),
+  House: registerGlyph('house', { glyph: '#', fg: '#d97706' }),
 } as const

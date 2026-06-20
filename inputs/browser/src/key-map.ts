@@ -4,7 +4,9 @@ import type { Intent } from '@campo/engine'
 const ONE_SHOT_KEYS: Record<string, Intent> = {
   KeyT: { type: 'till' },
   KeyP: { type: 'plant' },
+  KeyC: { type: 'chop' },
   KeyH: { type: 'harvest' },
+  KeyB: { type: 'build' },
   Escape: { type: 'quit' },
 }
 
