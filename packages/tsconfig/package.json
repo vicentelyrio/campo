@@ -1,0 +1,12 @@
+{
+  "name": "@campo/tsconfig",
+  "version": "1.0.0",
+  "private": true,
+  "license": "ISC",
+  "files": [
+    "base.json",
+    "library.json",
+    "browser.json",
+    "node.json"
+  ]
+}

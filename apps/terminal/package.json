@@ -1,0 +1,32 @@
+{
+  "name": "@campo/terminal-app",
+  "version": "1.0.0",
+  "description": "Terminal entry point for campo — wires engine + ANSI renderer + stdin input.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "dev": "rolldown -c rolldown.config.ts --watch",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.8.0",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "@campo/engine": "workspace:*",
+    "@campo/terminal-input": "workspace:*",
+    "@campo/terminal-renderer": "workspace:*"
+  },
+  "devDependencies": {
+    "@campo/tsconfig": "workspace:*",
+    "@types/node": "^22.10.5",
+    "rolldown": "catalog:rolldown",
+    "typescript": "catalog:typescript"
+  }
+}

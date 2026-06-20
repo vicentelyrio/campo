@@ -1,0 +1,37 @@
+{
+  "name": "@campo/engine",
+  "version": "1.0.0",
+  "description": "Platform-agnostic ECS simulation core for campo. No DOM, no Node built-ins.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "dev": "rolldown -c rolldown.config.ts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.8.0",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "bitecs": "^0.3.40"
+  },
+  "devDependencies": {
+    "@campo/tsconfig": "workspace:*",
+    "rolldown": "catalog:rolldown",
+    "rolldown-plugin-dts": "catalog:rolldown-dts",
+    "typescript": "catalog:typescript"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@campo/browser-app",
+  "version": "1.0.0",
+  "description": "Browser entry point for campo — wires engine + canvas renderer + keyboard input.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "dev": "rolldown -c rolldown.config.ts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@campo/browser-input": "workspace:*",
+    "@campo/browser-renderer": "workspace:*",
+    "@campo/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@campo/tsconfig": "workspace:*",
+    "rolldown": "catalog:rolldown",
+    "typescript": "catalog:typescript"
+  }
+}

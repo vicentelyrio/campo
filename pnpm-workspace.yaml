@@ -1,0 +1,13 @@
+packages:
+  - 'engine'
+  - 'apps/*'
+  - 'inputs/*'
+  - 'packages/*'
+  - 'renderers/*'
+catalogs:
+  rolldown:
+    rolldown: 1.1.2
+  rolldown-dts:
+    rolldown-plugin-dts: 0.13.14
+  typescript:
+    typescript: 5.7.3

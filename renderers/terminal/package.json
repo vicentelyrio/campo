@@ -1,0 +1,38 @@
+{
+  "name": "@campo/terminal-renderer",
+  "version": "1.0.0",
+  "description": "ANSI terminal ASCII renderer for campo.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "dev": "rolldown -c rolldown.config.ts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.8.0",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "@campo/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@campo/tsconfig": "workspace:*",
+    "@types/node": "^22.10.5",
+    "rolldown": "catalog:rolldown",
+    "rolldown-plugin-dts": "catalog:rolldown-dts",
+    "typescript": "catalog:typescript"
+  }
+}
