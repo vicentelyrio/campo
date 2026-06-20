@@ -1,3 +1,8 @@
 export * from './contracts.js'
 export { createGameWorld } from './world.js'
 export { createGameLoop, type GameLoop } from './loop.js'
+export { Terrain, type SoilState, type TerrainTile } from './terrain.js'
+export { Position, Renderable } from './components.js'
+export { GlyphCode, registerGlyph, glyphFor } from './glyphs.js'
+export { buildSnapshot } from './snapshot.js'
+export { createDemoWorld, type DemoWorld } from './demo.js'

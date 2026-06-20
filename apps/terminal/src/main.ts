@@ -1,9 +1,11 @@
-import { createGameWorld, createGameLoop } from '@campo/engine'
+import { createGameLoop, createDemoWorld, buildSnapshot, Position } from '@campo/engine'
 import { TerminalRenderer } from '@campo/terminal-renderer'
 import { TerminalInputSource } from '@campo/terminal-input'
 import { createNodeLoopDriver } from './loop-driver.js'
+import { getTerminalSize } from './terminal-size.js'
 
-const world = createGameWorld()
+const { cols, rows } = getTerminalSize()
+const { world, terrain, playerId } = createDemoWorld(cols, rows - 1)
 const renderer = new TerminalRenderer()
 const input = new TerminalInputSource()
 const driver = createNodeLoopDriver()
@@ -19,11 +21,20 @@ const loop = createGameLoop(driver, (deltaMs) => {
       shutdown()
       return
     }
-    // ECS input systems will consume the rest of these once they exist
+    if (intent.type === 'move') {
+      const nx = Position.x[playerId]! + intent.dx
+      const ny = Position.y[playerId]! + intent.dy
+      if (terrain.get(nx, ny)) {
+        Position.x[playerId] = nx
+        Position.y[playerId] = ny
+      }
+    }
+    if (intent.type === 'till') {
+      terrain.till(Position.x[playerId]!, Position.y[playerId]!)
+    }
   }
 
-  // Placeholder snapshot until the engine produces real frames
-  renderer.draw({ grid: [], entities: [] })
+  renderer.draw(buildSnapshot(world, terrain))
 })
 
 function shutdown(): void {

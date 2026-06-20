@@ -6,6 +6,7 @@
   "scripts": {
     "build": "turbo run build",
     "check": "biome check .",
+    "dev": "turbo run dev",
     "dev:browser": "turbo run dev --filter=@campo/browser-app",
     "dev:terminal": "turbo run dev --filter=@campo/terminal-app",
     "format": "biome format --write .",

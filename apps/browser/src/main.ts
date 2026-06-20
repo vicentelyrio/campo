@@ -1,12 +1,20 @@
-import { createGameWorld, createGameLoop } from '@campo/engine'
+import { createGameLoop, createDemoWorld, buildSnapshot, Position } from '@campo/engine'
 import { CanvasRenderer } from '@campo/browser-renderer'
 import { KeyboardInputSource } from '@campo/browser-input'
 import { createBrowserLoopDriver } from './loop-driver.js'
+import { fitCanvasToContainer, onContainerResize } from './canvas-size.js'
+
+const CELL_WIDTH = 14
+const CELL_HEIGHT = 20
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
 if (!canvas) throw new Error('browser-app: #game canvas not found')
 
-const world = createGameWorld()
+const { width: pxW, height: pxH } = fitCanvasToContainer(canvas)
+const cols = Math.floor(pxW / CELL_WIDTH)
+const rows = Math.floor(pxH / CELL_HEIGHT)
+const { world, terrain, playerId } = createDemoWorld(cols, rows)
+
 const renderer = new CanvasRenderer(canvas)
 const input = new KeyboardInputSource()
 const driver = createBrowserLoopDriver()
@@ -16,7 +24,7 @@ input.init()
 
 let running = true
 
-const loop = createGameLoop(driver, (deltaMs) => {
+const loop = createGameLoop(driver, () => {
   const intents = input.poll()
 
   for (const intent of intents) {
@@ -24,11 +32,24 @@ const loop = createGameLoop(driver, (deltaMs) => {
       shutdown()
       return
     }
-    // ECS input systems will consume the rest of these once they exist
+    if (intent.type === 'move') {
+      const nx = Position.x[playerId]! + intent.dx
+      const ny = Position.y[playerId]! + intent.dy
+      if (terrain.get(nx, ny)) {
+        Position.x[playerId] = nx
+        Position.y[playerId] = ny
+      }
+    }
+    if (intent.type === 'till') {
+      terrain.till(Position.x[playerId]!, Position.y[playerId]!)
+    }
   }
 
-  // Placeholder snapshot until the engine produces real frames
-  renderer.draw({ grid: [], entities: [] })
+  renderer.draw(buildSnapshot(world, terrain))
+})
+
+const stopResizeObserver = onContainerResize(canvas, () => {
+  renderer.init()
 })
 
 function shutdown(): void {
@@ -37,6 +58,7 @@ function shutdown(): void {
   loop.stop()
   input.destroy()
   renderer.destroy()
+  stopResizeObserver()
 }
 
 window.addEventListener('beforeunload', shutdown)

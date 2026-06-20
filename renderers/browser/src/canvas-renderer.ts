@@ -1,8 +1,8 @@
 import type { Renderer, FrameSnapshot, Cell, RenderEntity } from '@campo/engine'
 
-const CELL_WIDTH = 10
-const CELL_HEIGHT = 16
-const FONT = '16px monospace'
+const CELL_WIDTH = 14
+const CELL_HEIGHT = 20
+const FONT = `${CELL_HEIGHT - 4}px monospace`
 
 export class CanvasRenderer implements Renderer {
   private canvas: HTMLCanvasElement

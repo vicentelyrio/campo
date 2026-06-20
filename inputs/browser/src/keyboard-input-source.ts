@@ -18,9 +18,14 @@ export class KeyboardInputSource implements InputSource {
     this.heldMoveKeys.delete(e.code)
   }
 
+  private onBlur = (): void => {
+    this.heldMoveKeys.clear()
+  }
+
   init(): void {
     window.addEventListener('keydown', this.onKeyDown)
     window.addEventListener('keyup', this.onKeyUp)
+    window.addEventListener('blur', this.onBlur)
   }
 
   poll(): Intent[] {
@@ -47,6 +52,7 @@ export class KeyboardInputSource implements InputSource {
   destroy(): void {
     window.removeEventListener('keydown', this.onKeyDown)
     window.removeEventListener('keyup', this.onKeyUp)
+    window.removeEventListener('blur', this.onBlur)
     this.heldMoveKeys.clear()
     this.queuedOneShots = []
   }
