@@ -1,7 +1,18 @@
 import type { Cell } from '@core'
 
-export type SoilState = 'untilled' | 'tilled' | 'planted'
-export type TerrainType = 'grass' | 'tree' | 'water'
+export const TerrainTypes = {
+  grass: 'grass',
+  tree: 'tree',
+  water: 'water',
+} as const
+export type TerrainType = typeof TerrainTypes[keyof typeof TerrainTypes]
+
+export const SoilStates = {
+  untilled: 'untilled',
+  tilled: 'tilled',
+  planted: 'planted',
+} as const
+export type SoilState = typeof SoilStates[keyof typeof SoilStates]
 
 export interface TerrainTile {
   type: TerrainType
@@ -17,8 +28,8 @@ export class Terrain {
   ) {
     this.tiles = Array.from({ length: height }, () =>
       Array.from({ length: width }, () => ({
-        type: 'grass' as TerrainType,
-        soil: 'untilled' as SoilState,
+        type: TerrainTypes.grass,
+        soil: SoilStates.untilled,
       })),
     )
   }
@@ -29,39 +40,39 @@ export class Terrain {
 
   isWalkable(x: number, y: number): boolean {
     const tile = this.get(x, y)
-    return tile !== undefined && tile.type === 'grass'
+    return tile !== undefined && tile.type === TerrainTypes.grass
   }
 
   till(x: number, y: number): void {
     const tile = this.get(x, y)
-    if (tile && tile.type === 'grass' && tile.soil === 'untilled')
-      tile.soil = 'tilled'
+    if (tile && tile.type === TerrainTypes.grass && tile.soil === SoilStates.untilled)
+      tile.soil = SoilStates.tilled
   }
 
   harvest(x: number, y: number): void {
     const tile = this.get(x, y)
-    if (tile && tile.soil === 'planted') tile.soil = 'tilled'
+    if (tile && tile.soil === SoilStates.planted) tile.soil = SoilStates.tilled
   }
 
   chop(x: number, y: number): void {
     const tile = this.get(x, y)
-    if (tile && tile.type === 'tree') tile.type = 'grass'
+    if (tile && tile.type === TerrainTypes.tree) tile.type = TerrainTypes.grass
   }
 
   plant(x: number, y: number): boolean {
     const tile = this.get(x, y)
-    if (tile && tile.type === 'grass' && tile.soil === 'tilled') {
-      tile.soil = 'planted'
+    if (tile && tile.type === TerrainTypes.grass && tile.soil === SoilStates.tilled) {
+      tile.soil = SoilStates.planted
       return true
     }
     return false
   }
 
   toCell(tile: TerrainTile): Cell {
-    if (tile.type === 'tree') return { glyph: '♣', fg: '#52b788' }
-    if (tile.type === 'water') return { glyph: '~', fg: '#4895ef' }
-    if (tile.soil === 'planted') return { glyph: '.', fg: '#5c3d11' }
-    if (tile.soil === 'tilled') return { glyph: '.', fg: '#92400e' }
+    if (tile.type === TerrainTypes.tree) return { glyph: '♣', fg: '#52b788' }
+    if (tile.type === TerrainTypes.water) return { glyph: '~', fg: '#4895ef' }
+    if (tile.soil === SoilStates.planted) return { glyph: '.', fg: '#5c3d11' }
+    if (tile.soil === SoilStates.tilled) return { glyph: '.', fg: '#92400e' }
     return { glyph: ' ', fg: '' }
   }
 }

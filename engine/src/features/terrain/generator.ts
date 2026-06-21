@@ -1,7 +1,7 @@
 import { addComponent, addEntity } from 'bitecs'
 import { Position, Renderable } from '@core'
 import { Choppable, Health } from '@features/trees'
-import { GlyphCode, Terrain, type World } from '@world'
+import { GlyphCode, Terrain, TerrainTypes, type World } from '@world'
 
 /**
  * Fills a Width×Height noise map from the RNG, then applies a 3×3 box blur
@@ -52,8 +52,8 @@ export function generateWorld(
       const val = noise[y * width + x] ?? 0
       const tile = terrain.get(x, y)
       if (!tile) continue
-      if (val > 0.62) tile.type = 'tree'
-      else if (val < 0.32) tile.type = 'water'
+      if (val > 0.62) tile.type = TerrainTypes.tree
+      else if (val < 0.32) tile.type = TerrainTypes.water
     }
   }
 
@@ -63,7 +63,7 @@ export function generateWorld(
   for (let dy = -2; dy <= 2; dy++) {
     for (let dx = -2; dx <= 2; dx++) {
       const tile = terrain.get(cx + dx, cy + dy)
-      if (tile) tile.type = 'grass'
+      if (tile) tile.type = TerrainTypes.grass
     }
   }
 
@@ -71,7 +71,7 @@ export function generateWorld(
   // so it participates in the spatial index and can be acted on by systems.
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      if (terrain.get(x, y)?.type !== 'tree') continue
+      if (terrain.get(x, y)?.type !== TerrainTypes.tree) continue
       const tree = addEntity(world)
       addComponent(world, Position, tree)
       addComponent(world, Renderable, tree)

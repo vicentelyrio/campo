@@ -1,5 +1,6 @@
 import { addComponent, addEntity, defineQuery, removeEntity } from 'bitecs'
 import {
+  Actions,
   Position,
   Renderable,
   type System,
@@ -7,13 +8,13 @@ import {
   spatialGet,
   spatialSet,
 } from '@core'
-import { GlyphCode } from '@world'
+import { GlyphCode, SoilStates } from '@world'
 import { Growable } from './farming.components'
 
 export const tillSystem: System = (state, { intents }) => {
   const { playerId, terrain } = state
   for (const intent of intents) {
-    if (intent.type !== 'till') continue
+    if (intent.type !== Actions.till) continue
     terrain.till(Position.x[playerId] ?? 0, Position.y[playerId] ?? 0)
   }
 }
@@ -21,7 +22,7 @@ export const tillSystem: System = (state, { intents }) => {
 export const plantSystem: System = (state, { intents }) => {
   const { world, playerId, terrain } = state
   for (const intent of intents) {
-    if (intent.type !== 'plant') continue
+    if (intent.type !== Actions.plant) continue
     const x = Position.x[playerId] ?? 0
     const y = Position.y[playerId] ?? 0
     if (!terrain.plant(x, y)) continue
@@ -42,11 +43,11 @@ export const plantSystem: System = (state, { intents }) => {
 export const harvestSystem: System = (state, { intents }) => {
   const { world, playerId, terrain, facing } = state
   for (const intent of intents) {
-    if (intent.type !== 'harvest') continue
+    if (intent.type !== Actions.harvest) continue
     const tx = (Position.x[playerId] ?? 0) + facing.dx
     const ty = (Position.y[playerId] ?? 0) + facing.dy
     // Tile soil state is authoritative: only planted tiles have crop entities
-    if (terrain.get(tx, ty)?.soil !== 'planted') continue
+    if (terrain.get(tx, ty)?.soil !== SoilStates.planted) continue
     const entityId = spatialGet(state, tx, ty)
     if (entityId === -1) continue
     // Growable.stage is a pre-allocated typed array; mature crops have stage >= 2

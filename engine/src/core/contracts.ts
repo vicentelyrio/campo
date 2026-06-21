@@ -23,14 +23,21 @@ export interface Renderer {
   destroy(): void
 }
 
+export const Actions = {
+  move: 'move',
+  till: 'till',
+  plant: 'plant',
+  chop: 'chop',
+  harvest: 'harvest',
+  build: 'build',
+  quit: 'quit',
+} as const
+
+export type ActionType = typeof Actions[keyof typeof Actions]
+
 export type Intent =
-  | { type: 'move'; dx: number; dy: number }
-  | { type: 'till' }
-  | { type: 'plant' }
-  | { type: 'chop' }
-  | { type: 'harvest' }
-  | { type: 'build' }
-  | { type: 'quit' }
+  | { type: typeof Actions.move; dx: number; dy: number }
+  | { type: Exclude<ActionType, typeof Actions.move> }
 
 export interface InputSource {
   init(): void

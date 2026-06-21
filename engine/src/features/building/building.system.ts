@@ -1,5 +1,6 @@
 import { addComponent, addEntity, defineQuery, removeComponent } from 'bitecs'
 import {
+  Actions,
   Position,
   Renderable,
   type System,
@@ -18,7 +19,7 @@ export const buildSystem: System = (state, { intents, dtMs }) => {
 
   // Place a new construction site at the facing tile
   for (const intent of intents) {
-    if (intent.type !== 'build') continue
+    if (intent.type !== Actions.build) continue
     const tx = (Position.x[playerId] ?? 0) + facing.dx
     const ty = (Position.y[playerId] ?? 0) + facing.dy
     if (!terrain.isWalkable(tx, ty) || spatialGet(state, tx, ty) !== -1)

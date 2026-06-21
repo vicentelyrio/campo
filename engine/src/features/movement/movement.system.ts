@@ -1,9 +1,9 @@
-import { Position, type System, spatialGet } from '@core'
+import { Actions, Position, type System, spatialGet } from '@core'
 
 export const movementSystem: System = (state, { intents }) => {
   const { playerId, terrain } = state
   for (const intent of intents) {
-    if (intent.type !== 'move') continue
+    if (intent.type !== Actions.move) continue
     // Update facing even when blocked — the player turns to face the direction
     state.facing.dx = intent.dx
     state.facing.dy = intent.dy
