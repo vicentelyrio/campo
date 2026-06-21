@@ -26,6 +26,8 @@ export function oneShotIntentFor(code: string): Intent | undefined {
   return ONE_SHOT_KEYS[code]
 }
 
-export function moveDeltaFor(code: string): { dx: number; dy: number } | undefined {
+export function moveDeltaFor(
+  code: string,
+): { dx: number; dy: number } | undefined {
   return MOVE_KEYS[code]
 }

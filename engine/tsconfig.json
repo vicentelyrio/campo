@@ -3,7 +3,11 @@
   "compilerOptions": {
     "lib": ["ES2022"],
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@*": ["src/*"]
+    }
   },
   "include": ["src"]
 }

@@ -8,7 +8,7 @@ const codesByKey = new Map<string, number>()
 
 export function registerGlyph(key: string, def: GlyphDef): number {
   if (codesByKey.has(key)) {
-    return codesByKey.get(key)!
+    return codesByKey.get(key) ?? -1
   }
   const code = table.length
   table.push(def)
@@ -29,6 +29,9 @@ export const GlyphCode = {
   CropMature: registerGlyph('crop-mature', { glyph: 'î', fg: '#16a34a' }),
   Tree: registerGlyph('tree', { glyph: '♣', fg: '#52b788' }),
   Wood: registerGlyph('wood', { glyph: '≡', fg: '#a16207' }),
-  ConstructionSite: registerGlyph('construction-site', { glyph: '▒', fg: '#6b7280' }),
+  ConstructionSite: registerGlyph('construction-site', {
+    glyph: '▒',
+    fg: '#6b7280',
+  }),
   House: registerGlyph('house', { glyph: '#', fg: '#d97706' }),
 } as const

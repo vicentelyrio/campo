@@ -1,4 +1,4 @@
-import type { LoopDriver } from './contracts.js'
+import type { LoopDriver } from '@core'
 
 const TICK_MS = 1000 / 20 // 20 ticks/sec, arbitrary for now
 

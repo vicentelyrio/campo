@@ -21,8 +21,44 @@
   },
   "javascript": {
     "formatter": {
-      "quoteStyle": "double",
+      "quoteStyle": "single",
       "semicolons": "asNeeded"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":NODE:", ":BUN:"],
+              [
+                ":PACKAGE:",
+                "!@core",
+                "!@core/**",
+                "!@world",
+                "!@world/**",
+                "!@features",
+                "!@features/**",
+                "!@game",
+                "!@game/**"
+              ],
+              [
+                "@core",
+                "@core/**",
+                "@world",
+                "@world/**",
+                "@features",
+                "@features/**",
+                "@game",
+                "@game/**"
+              ],
+              [":PATH:"]
+            ]
+          }
+        }
+      }
     }
   }
 }

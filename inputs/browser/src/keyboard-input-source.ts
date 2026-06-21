@@ -1,13 +1,29 @@
 import type { InputSource, Intent } from '@campo/engine'
-import { oneShotIntentFor, moveDeltaFor } from './key-map.js'
+import { moveDeltaFor, oneShotIntentFor } from './key-map.js'
+
+const INITIAL_DELAY_MS = 200
+const REPEAT_INTERVAL_MS = 150
+
+interface KeyTiming {
+  firstPressAt: number
+  lastMoveAt: number
+}
 
 export class KeyboardInputSource implements InputSource {
-  private heldMoveKeys = new Set<string>()
+  private heldMoveKeys = new Map<string, KeyTiming>()
   private queuedOneShots: Intent[] = []
 
   private onKeyDown = (e: KeyboardEvent): void => {
-    if (moveDeltaFor(e.code)) {
-      this.heldMoveKeys.add(e.code)
+    const delta = moveDeltaFor(e.code)
+    if (delta) {
+      if (!this.heldMoveKeys.has(e.code)) {
+        const now = Date.now()
+        this.heldMoveKeys.set(e.code, { firstPressAt: now, lastMoveAt: now })
+        // Immediate single step on first press
+        this.queuedOneShots.push({ type: 'move', dx: delta.dx, dy: delta.dy })
+      }
+      // Browser key-repeat fires more keydown events — ignored here;
+      // hold-repeat is handled by poll() with our own timing.
       return
     }
     const oneShot = oneShotIntentFor(e.code)
@@ -29,22 +45,26 @@ export class KeyboardInputSource implements InputSource {
   }
 
   poll(): Intent[] {
-    const intents: Intent[] = [...this.queuedOneShots]
+    const now = Date.now()
+    const intents = [...this.queuedOneShots]
     this.queuedOneShots = []
 
-    // Resolve currently-held movement keys into a single combined delta
-    let dx = 0
-    let dy = 0
-    for (const code of this.heldMoveKeys) {
-      const delta = moveDeltaFor(code)
-      if (delta) {
+    // Emit at most one combined repeat-move per poll once hold thresholds are met
+    let dx = 0,
+      dy = 0
+    for (const [code, timing] of this.heldMoveKeys) {
+      if (
+        now - timing.firstPressAt >= INITIAL_DELAY_MS &&
+        now - timing.lastMoveAt >= REPEAT_INTERVAL_MS
+      ) {
+        const delta = moveDeltaFor(code)
+        if (!delta) continue
         dx += delta.dx
         dy += delta.dy
+        timing.lastMoveAt = now
       }
     }
-    if (dx !== 0 || dy !== 0) {
-      intents.push({ type: 'move', dx, dy })
-    }
+    if (dx !== 0 || dy !== 0) intents.push({ type: 'move', dx, dy })
 
     return intents
   }

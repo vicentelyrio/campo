@@ -1,5 +1,12 @@
-import type { Renderer, FrameSnapshot } from '@campo/engine'
-import { cursorTo, clearScreen, hideCursor, showCursor, fgColor, resetColor } from './ansi.js'
+import type { FrameSnapshot, Renderer } from '@campo/engine'
+import {
+  clearScreen,
+  cursorTo,
+  fgColor,
+  hideCursor,
+  resetColor,
+  showCursor,
+} from './ansi.js'
 
 export class TerminalRenderer implements Renderer {
   init(): void {

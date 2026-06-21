@@ -17,8 +17,10 @@ export function showCursor(): string {
 }
 
 export function fgColor(hex: string): string {
-  // placeholder — real impl would map hex to ANSI 256/truecolor codes
-  return `${ESC}[37m`
+  const r = parseInt(hex.slice(1, 3), 16)
+  const g = parseInt(hex.slice(3, 5), 16)
+  const b = parseInt(hex.slice(5, 7), 16)
+  return `${ESC}[38;2;${r};${g};${b}m`
 }
 
 export function resetColor(): string {

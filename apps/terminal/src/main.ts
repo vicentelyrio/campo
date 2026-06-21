@@ -3,11 +3,11 @@ import {
   createGameLoop,
   createGamePipeline,
   createInitialState,
-} from "@campo/engine"
-import { TerminalRenderer } from "@campo/terminal-renderer"
-import { TerminalInputSource } from "@campo/terminal-input"
-import { createNodeLoopDriver } from "./loop-driver.js"
-import { getTerminalSize } from "./terminal-size.js"
+} from '@campo/engine'
+import { TerminalInputSource } from '@campo/terminal-input'
+import { TerminalRenderer } from '@campo/terminal-renderer'
+import { createNodeLoopDriver } from './loop-driver.js'
+import { getTerminalSize } from './terminal-size.js'
 
 const state = createInitialState()
 const pipeline = createGamePipeline()
@@ -25,14 +25,14 @@ let viewport = getViewport()
 renderer.init()
 input.init()
 
-process.stdout.on("resize", () => {
+process.stdout.on('resize', () => {
   viewport = getViewport()
 })
 
 const loop = createGameLoop(driver, (deltaMs) => {
   const intents = input.poll()
 
-  if (intents.some((intent) => intent.type === "quit")) {
+  if (intents.some((intent) => intent.type === 'quit')) {
     shutdown()
     return
   }
@@ -48,7 +48,7 @@ function shutdown(): void {
   process.exit(0)
 }
 
-process.on("SIGINT", shutdown)
-process.on("SIGTERM", shutdown)
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)
 
 loop.start()

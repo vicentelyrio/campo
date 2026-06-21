@@ -1,8 +1,8 @@
-import { defineConfig } from "rolldown-vite"
+import { defineConfig } from 'rolldown-vite'
 
 export default defineConfig({
   build: {
-    outDir: "dist",
+    outDir: 'dist',
     emptyOutDir: true,
   },
 })

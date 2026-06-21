@@ -13,7 +13,9 @@ export function getTerminalSize(): TerminalSize {
   }
 }
 
-export function onTerminalResize(callback: (size: TerminalSize) => void): () => void {
+export function onTerminalResize(
+  callback: (size: TerminalSize) => void,
+): () => void {
   const handler = () => callback(getTerminalSize())
   process.stdout.on('resize', handler)
   return () => process.stdout.off('resize', handler)

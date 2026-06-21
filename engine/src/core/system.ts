@@ -1,5 +1,5 @@
-import type { Intent } from "../contracts.js"
-import type { GameState } from "./game-state.js"
+import type { Intent } from '@core'
+import type { GameState } from './game-state'
 
 /** Per-tick inputs handed to every system. Transient — not stored on state. */
 export interface TickContext {

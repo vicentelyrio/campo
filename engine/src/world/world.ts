@@ -1,6 +1,6 @@
 import { createWorld } from 'bitecs'
 
-export interface World {}
+export type World = Record<string, never>
 
 export function createGameWorld(): World {
   return createWorld() as World

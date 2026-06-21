@@ -1,4 +1,4 @@
-import type { Renderer, FrameSnapshot, Cell, RenderEntity } from '@campo/engine'
+import type { Cell, FrameSnapshot, RenderEntity, Renderer } from '@campo/engine'
 
 const CELL_WIDTH = 14
 const CELL_HEIGHT = 20

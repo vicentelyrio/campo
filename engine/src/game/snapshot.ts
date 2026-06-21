@@ -1,8 +1,12 @@
-import { defineQuery } from "bitecs"
-import { Position, Renderable } from "./components.js"
-import type { GameState } from "./core/game-state.js"
-import type { FrameSnapshot, RenderEntity } from "./contracts.js"
-import { glyphFor } from "./glyphs.js"
+import { defineQuery } from 'bitecs'
+import {
+  type FrameSnapshot,
+  type GameState,
+  Position,
+  Renderable,
+  type RenderEntity,
+} from '@core'
+import { glyphFor } from '@world'
 
 const renderableQuery = defineQuery([Position, Renderable])
 
@@ -20,7 +24,7 @@ export function buildSnapshot(
   const grid = Array.from({ length: viewport.rows }, (_, vy) =>
     Array.from({ length: viewport.cols }, (_, vx) => {
       const tile = terrain.get(vx + camX, vy + camY)
-      return tile ? terrain.toCell(tile) : { glyph: " " }
+      return tile ? terrain.toCell(tile) : { glyph: ' ' }
     }),
   )
 

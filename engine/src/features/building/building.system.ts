@@ -1,8 +1,13 @@
-import { addComponent, addEntity, defineQuery, removeComponent } from "bitecs"
-import { Building, Construction, Position, Renderable } from "../../components.js"
-import { spatialGet, spatialSet } from "../../core/game-state.js"
-import type { System } from "../../core/system.js"
-import { GlyphCode } from "../../glyphs.js"
+import { addComponent, addEntity, defineQuery, removeComponent } from 'bitecs'
+import {
+  Position,
+  Renderable,
+  type System,
+  spatialGet,
+  spatialSet,
+} from '@core'
+import { GlyphCode } from '@world'
+import { Building, Construction } from './building.components'
 
 const BUILD_TIME_MS = 5_000
 
@@ -13,10 +18,11 @@ export const buildSystem: System = (state, { intents, dtMs }) => {
 
   // Place a new construction site at the facing tile
   for (const intent of intents) {
-    if (intent.type !== "build") continue
-    const tx = Position.x[playerId]! + facing.dx
-    const ty = Position.y[playerId]! + facing.dy
-    if (!terrain.isWalkable(tx, ty) || spatialGet(state, tx, ty) !== -1) continue
+    if (intent.type !== 'build') continue
+    const tx = (Position.x[playerId] ?? 0) + facing.dx
+    const ty = (Position.y[playerId] ?? 0) + facing.dy
+    if (!terrain.isWalkable(tx, ty) || spatialGet(state, tx, ty) !== -1)
+      continue
 
     const site = addEntity(world)
     addComponent(world, Position, site)
@@ -32,8 +38,9 @@ export const buildSystem: System = (state, { intents, dtMs }) => {
 
   // Advance all in-progress construction; promote when complete
   for (const id of constructionQuery(world)) {
-    Construction.progress[id]! += dtMs
-    if (Construction.progress[id]! < Construction.required[id]!) continue
+    Construction.progress[id] = (Construction.progress[id] ?? 0) + dtMs
+    if ((Construction.progress[id] ?? 0) < (Construction.required[id] ?? 0))
+      continue
 
     // In-place promotion: swap component, update glyph — spatial entry stays valid
     removeComponent(world, Construction, id)

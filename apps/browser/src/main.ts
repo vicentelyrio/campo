@@ -1,20 +1,24 @@
+import { KeyboardInputSource } from '@campo/browser-input'
+import { CanvasRenderer } from '@campo/browser-renderer'
 import {
   buildSnapshot,
   createGameLoop,
   createGamePipeline,
   createInitialState,
-} from "@campo/engine"
-import { CanvasRenderer } from "@campo/browser-renderer"
-import { KeyboardInputSource } from "@campo/browser-input"
-import { createBrowserLoopDriver } from "./loop-driver.js"
-import { fitCanvasToContainer, onContainerResize } from "./canvas-size.js"
+} from '@campo/engine'
+import { fitCanvasToContainer, onContainerResize } from './canvas-size.js'
+import { createBrowserLoopDriver } from './loop-driver.js'
 
 const CELL_WIDTH = 14
 const CELL_HEIGHT = 20
 
-const canvas = document.querySelector<HTMLCanvasElement>("#game")
-if (!canvas) throw new Error("browser-app: #game canvas not found")
+function getCanvas(): HTMLCanvasElement {
+  const el = document.querySelector<HTMLCanvasElement>('#game')
+  if (!el) throw new Error('browser-app: #game canvas not found')
+  return el
+}
 
+const canvas = getCanvas()
 const state = createInitialState()
 const pipeline = createGamePipeline()
 
@@ -23,7 +27,7 @@ const input = new KeyboardInputSource()
 const driver = createBrowserLoopDriver()
 
 function getViewport() {
-  const { width, height } = fitCanvasToContainer(canvas!)
+  const { width, height } = fitCanvasToContainer(canvas)
   return {
     cols: Math.floor(width / CELL_WIDTH),
     rows: Math.floor(height / CELL_HEIGHT),
@@ -40,7 +44,7 @@ let running = true
 const loop = createGameLoop(driver, (deltaMs) => {
   const intents = input.poll()
 
-  if (intents.some((intent) => intent.type === "quit")) {
+  if (intents.some((intent) => intent.type === 'quit')) {
     shutdown()
     return
   }
@@ -66,6 +70,6 @@ function shutdown(): void {
   stopResizeObserver()
 }
 
-window.addEventListener("beforeunload", shutdown)
+window.addEventListener('beforeunload', shutdown)
 
 loop.start()

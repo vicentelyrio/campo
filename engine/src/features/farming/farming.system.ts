@@ -1,23 +1,29 @@
-import { addComponent, addEntity, defineQuery, removeEntity } from "bitecs"
-import { Growable, Position, Renderable } from "../../components.js"
-import { spatialClear, spatialGet, spatialSet } from "../../core/game-state.js"
-import type { System } from "../../core/system.js"
-import { GlyphCode } from "../../glyphs.js"
+import { addComponent, addEntity, defineQuery, removeEntity } from 'bitecs'
+import {
+  Position,
+  Renderable,
+  type System,
+  spatialClear,
+  spatialGet,
+  spatialSet,
+} from '@core'
+import { GlyphCode } from '@world'
+import { Growable } from './farming.components'
 
 export const tillSystem: System = (state, { intents }) => {
   const { playerId, terrain } = state
   for (const intent of intents) {
-    if (intent.type !== "till") continue
-    terrain.till(Position.x[playerId]!, Position.y[playerId]!)
+    if (intent.type !== 'till') continue
+    terrain.till(Position.x[playerId] ?? 0, Position.y[playerId] ?? 0)
   }
 }
 
 export const plantSystem: System = (state, { intents }) => {
   const { world, playerId, terrain } = state
   for (const intent of intents) {
-    if (intent.type !== "plant") continue
-    const x = Position.x[playerId]!
-    const y = Position.y[playerId]!
+    if (intent.type !== 'plant') continue
+    const x = Position.x[playerId] ?? 0
+    const y = Position.y[playerId] ?? 0
     if (!terrain.plant(x, y)) continue
 
     const crop = addEntity(world)
@@ -36,15 +42,15 @@ export const plantSystem: System = (state, { intents }) => {
 export const harvestSystem: System = (state, { intents }) => {
   const { world, playerId, terrain, facing } = state
   for (const intent of intents) {
-    if (intent.type !== "harvest") continue
-    const tx = Position.x[playerId]! + facing.dx
-    const ty = Position.y[playerId]! + facing.dy
+    if (intent.type !== 'harvest') continue
+    const tx = (Position.x[playerId] ?? 0) + facing.dx
+    const ty = (Position.y[playerId] ?? 0) + facing.dy
     // Tile soil state is authoritative: only planted tiles have crop entities
-    if (terrain.get(tx, ty)?.soil !== "planted") continue
+    if (terrain.get(tx, ty)?.soil !== 'planted') continue
     const entityId = spatialGet(state, tx, ty)
     if (entityId === -1) continue
     // Growable.stage is a pre-allocated typed array; mature crops have stage >= 2
-    if (Growable.stage[entityId]! < 2) continue
+    if ((Growable.stage[entityId] ?? 0) < 2) continue
 
     terrain.harvest(tx, ty)
     spatialClear(state, tx, ty)
@@ -61,13 +67,15 @@ const STAGE_GLYPHS = [GlyphCode.CropGrowing, GlyphCode.CropMature]
 export const growthSystem: System = (state, { dtMs }) => {
   const ids = growableQuery(state.world)
   for (const id of ids) {
-    const stage = Growable.stage[id]!
+    const stage = Growable.stage[id] ?? 0
     if (stage >= STAGE_GLYPHS.length) continue
-    Growable.elapsed[id]! += dtMs
-    if (Growable.elapsed[id]! >= STAGE_DURATION_MS[stage]!) {
+    const elapsed = (Growable.elapsed[id] ?? 0) + dtMs
+    Growable.elapsed[id] = elapsed
+    const stageDuration = STAGE_DURATION_MS[stage] ?? 0
+    if (elapsed >= stageDuration) {
       Growable.elapsed[id] = 0
       Growable.stage[id] = stage + 1
-      Renderable.glyphCode[id] = STAGE_GLYPHS[stage]!
+      Renderable.glyphCode[id] = STAGE_GLYPHS[stage] ?? GlyphCode.CropMature
     }
   }
 }
